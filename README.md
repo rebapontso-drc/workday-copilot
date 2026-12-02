@@ -1,124 +1,164 @@
-# Workday Copilot
+# AI Workplace Productivity Assistant
 
-Build a modern, responsive SaaS web application called AI Workplace Productivity Assistant.
+## 1. Project Overview
 
-Purpose: Help professionals save time by summarising meetings, researching information and completing workplace tasks through an AI-style assistant.
+The **AI Workplace Productivity Assistant** is a modern, responsive web application designed to improve workplace productivity by simplifying everyday professional tasks.
 
-Design
+The application provides users with an intuitive platform to summarise meeting notes, conduct research, and interact with an AI-style workplace chatbot.
 
-Create a clean, premium, professional dashboard.
+The goal is to demonstrate how AI-powered productivity tools can help professionals save time, organise information, and make informed workplace decisions.
 
-Use a left sidebar with navigation: Dashboard, Meeting Summarizer, Research Assistant, AI Chat and Settings.
+This project is developed as a frontend-only application, without a backend or external AI API integration.
 
-Use a primary indigo blue (#3157C8), teal accent (#16A6A0), white cards, soft grey backgrounds and dark charcoal text.
+## 2. Features Implemented
 
-Use green, amber and red for semantic status indicators.
+### Dashboard
+- Modern SaaS-style dashboard.
+- Sidebar navigation.
+- Quick access to productivity tools.
+- Recent activities and saved outputs.
+- Responsive layout for different screen sizes.
 
-Include modern typography, subtle shadows, rounded cards, intuitive icons and generous spacing.
+### Meeting Notes Summarizer
+- Input field for meeting notes and transcripts.
+- Structured meeting summaries.
+- Extraction of key discussion points and decisions.
+- Identification of action items and deadlines.
+- Editable, copyable and savable outputs.
 
-Ensure mobile, tablet and desktop responsiveness.
+### AI Research Assistant
+- Research topic and article input.
+- Website URL input.
+- Structured research summaries.
+- Key findings and insights.
+- Opportunities, challenges and recommendations.
+- Editable and copyable research outputs.
 
-Core features
+### AI Workplace Chatbot
+- Interactive chat interface.
+- Workplace-related questions and assistance.
+- Support for professional writing, brainstorming and planning.
+- Suggested prompts.
+- Conversation history.
+- Copyable responses.
 
-1. Dashboard
+### Additional Features
+- Responsive design.
+- Local browser storage using localStorage.
+- Editable AI-generated demo outputs.
+- Loading indicators and input validation.
+- Responsible AI disclaimer.
 
-Welcome message and productivity overview.
+**Note:** AI responses currently use client-side demonstration logic. Genuine AI-generated responses require future integration with an AI model/API.
 
-Quick-access cards for all three AI tools.
+## 3. Technologies and Tools Used
 
-Recent activities and recently generated outputs.
+| Technology | Purpose |
+|---|---|
+| React | Frontend development |
+| TypeScript | Type safety |
+| Tailwind CSS | Styling and responsive design |
+| HTML5 | Application structure |
+| CSS3 | Visual presentation |
+| localStorage | Local data persistence |
+| Lovable | AI-assisted application development |
+| GitHub | Version control and project hosting |
 
-Attractive empty states for new users.
+## 4. Installation and Setup Instructions
 
-2. Meeting Notes Summarizer
+### Prerequisites
 
-Large text input for pasting meeting transcripts or notes.
+Ensure you have the following installed:
+- Node.js (LTS version recommended).
+- npm.
+- Git.
+- A code editor such as Visual Studio Code.
 
-Structured output containing:
+### Step 1: Clone the repository
 
-Executive summary
+```bash
+git clone https://github.com/YOUR-USERNAME/ai-workplace-productivity-assistant.git
+```
 
-Key discussion points
+### Step 2: Navigate to the project directory
 
-Decisions made
+```bash
+cd ai-workplace-productivity-assistant
+```
 
-Action items with responsible persons
+### Step 3: Install dependencies
 
-Deadlines and follow-up tasks.
+```bash
+npm install
+```
 
-Allow users to edit, copy and save summaries.
+### Step 4: Start the development server
 
-3. AI Research Assistant
-
-Accept research topics, pasted articles or website URLs.
-
-Generate structured research outputs containing:
-
-Overview and key findings
-
-Important insights
-
-Opportunities or challenges
-
-Practical recommendations
-
-Conclusion.
-
-Include editable and copyable results.
-
-Clearly indicate when URL content cannot actually be retrieved.
-
-4. AI Workplace Chatbot
-
-Modern conversational interface.
-
-Support workplace questions, professional writing, brainstorming, planning and problem-solving.
-
-Provide contextual, specific responses rather than generic placeholder messages.
-
-Include suggested prompt examples and conversation history.
-
-Allow users to copy responses and start new conversations.
-
-Functionality and technical requirements
-
-Frontend only. No backend, database, authentication or external API dependencies.
-
-Use React, TypeScript and Tailwind CSS.
-
-Use browser localStorage to retain user-generated content and preferences.
-
-All navigation, text inputs, buttons, editing, copying, saving and deleting must work.
-
-Implement contextual client-side demo response generation for each AI tool. Do not pretend that simulated responses are genuine AI-generated results.
-
-Keep the architecture modular and ready for future AI API integration.
-
-Include loading indicators and helpful validation messages.
-
-Responsible AI
-
-Display a visible disclaimer: "AI-generated content may contain inaccuracies. Always verify important information before making professional decisions. Do not submit confidential or sensitive workplace information."
-
-Important: Prioritise a complete, polished and functional application over unnecessary complexity. Do not add features outside this scope. Build the entire application, not just a landing page.
-
-This project was built with [Lovable](https://lovable.dev).
-
-## Build with Lovable
-
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/74e68c89-2586-40cf-ad02-8de5cc8f9afd).
-
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: every change made in Lovable is committed straight to this repository.
-- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
-
-## Development
-
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
-
-```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
+```bash
 npm run dev
 ```
+
+### Step 5: Open the application
+
+Open the local development URL displayed in your terminal, usually:
+
+```text
+http://localhost:5173
+```
+
+The application should now be running locally.
+
+## 5. Project Structure
+
+A typical project structure:
+
+```text
+ai-workplace-productivity-assistant/
+│
+├── public/
+├── src/
+│   ├── components/
+│   ├── pages/
+│   ├── assets/
+│   ├── App.tsx
+│   └── main.tsx
+│
+├── index.html
+├── package.json
+├── tsconfig.json
+├── tailwind.config.ts
+└── README.md
+```
+
+*Note: The actual project structure may differ depending on the generated Lovable configuration.*
+
+## 6. Responsible AI Disclaimer
+
+AI-generated content may contain inaccuracies. Users should verify important information before making professional decisions.
+
+Users should avoid submitting confidential or sensitive workplace information.
+
+The current application uses demonstration logic and should not be considered a substitute for verified AI-generated research or professional advice.
+
+## 7. Future Improvements
+
+Potential future enhancements include:
+
+- Integration with OpenAI or another AI language model.
+- Real-time AI-generated meeting summaries.
+- Automated website and article research.
+- User authentication and cloud storage.
+- Exporting summaries and research reports to PDF.
+- Collaboration and document-sharing functionality.
+
+## 8. Team Members
+
+**Developer:** [Rebaone Chai]
+
+*This project was developed as an individual project.*
+
+## 9. Licence
+
+This project is intended for educational and demonstration purposes.
+
+A formal open-source licence can be added if the project is made available for public reuse.
