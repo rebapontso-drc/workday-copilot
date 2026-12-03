@@ -1,8 +1,14 @@
 import { toast } from "sonner";
 import type { OutputSection } from "@/lib/store";
 
-export function sectionsToText(title: string, sections: OutputSection[]): string {
-  return [title, "", ...sections.flatMap((s) => [s.title.toUpperCase(), s.content.replace(/\*\*/g, ""), ""])].join("\n").trim();
+export function sectionsToText(title: string, sections: Array<OutputSection>): string {
+  return [
+    title,
+    "",
+    ...sections.flatMap((s) => [s.title.toUpperCase(), s.content.replaceAll("**", ""), ""]),
+  ]
+    .join("\n")
+    .trim();
 }
 
 export async function copyText(text: string): Promise<void> {

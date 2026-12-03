@@ -7,7 +7,8 @@ import { validateResearchInput } from "@/lib/ai/research";
 import { settingsStore } from "@/lib/store";
 
 const TITLE = "Research Assistant — AI Workplace Productivity Assistant";
-const DESC = "Structure research on a topic or pasted article into findings, insights and recommendations.";
+const DESC =
+  "Structure research on a topic or pasted article into findings, insights and recommendations.";
 
 export const Route = createFileRoute("/research")({
   head: () => ({
@@ -37,7 +38,9 @@ function ResearchPage() {
       <ToolWorkspace
         kind="research"
         inputLabel="Topic, article text or URL"
-        placeholder={"e.g. “Benefits of a four-day work week”\nor paste an article’s text\nor https://example.com/article"}
+        placeholder={
+          "e.g. “Benefits of a four-day work week”\nor paste an article’s text\nor https://example.com/article"
+        }
         hint="Pasted text is analysed directly. URLs can't be fetched in this demo — you'll see a clear notice."
         example={EXAMPLE}
         generateLabel="Generate research"

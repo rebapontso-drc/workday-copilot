@@ -1,7 +1,7 @@
 import type { ReactElement, ReactNode } from "react";
 
-function inline(text: string): ReactNode[] {
-  return text.split(/(\*\*[^*]+\*\*)/g).map((part, i) =>
+function inline(text: string): Array<ReactNode> {
+  return text.split(/(\*\*[^*]+\*\*)/gu).map((part, i) =>
     part.startsWith("**") && part.endsWith("**") && part.length > 4 ? (
       <strong key={i} className="font-semibold text-foreground">
         {part.slice(2, -2)}
@@ -12,7 +12,12 @@ function inline(text: string): ReactNode[] {
   );
 }
 
-/** Renders the small markdown subset the generators produce: headings, bullets, numbers, bold. */
+/** Renders the small markdown subset the generators produce: headings, bullets, numbers, bold.
+ *
+ * @param props - Component props.
+ * @param props.text - Text to render.
+ * @returns The rendered text.
+ */
 export function RichText({ text }: { text: string }): ReactElement {
   const lines = text.split("\n");
   return (
@@ -28,7 +33,7 @@ export function RichText({ text }: { text: string }): ReactElement {
             </p>
           );
         }
-        const bullet = /^-\s+(.*)$/.exec(line)?.[1];
+        const bullet = /^-\s+(.*)$/u.exec(line)?.[1];
         if (bullet !== undefined) {
           return (
             <div key={i} className="flex gap-2">
@@ -37,7 +42,7 @@ export function RichText({ text }: { text: string }): ReactElement {
             </div>
           );
         }
-        const numbered = /^(\d+)\.\s+(.*)$/.exec(line);
+        const numbered = /^(\d+)\.\s+(.*)$/u.exec(line);
         if (numbered !== null) {
           return (
             <div key={i} className="flex gap-2">

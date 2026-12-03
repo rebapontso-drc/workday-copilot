@@ -45,7 +45,9 @@ function MeetingsPage() {
       <ToolWorkspace
         kind="meeting"
         inputLabel="Meeting transcript or notes"
-        placeholder={"Paste your meeting transcript or notes here…\n\nTip: lines like “Name: what they said” help identify owners."}
+        placeholder={
+          "Paste your meeting transcript or notes here…\n\nTip: lines like “Name: what they said” help identify owners."
+        }
         hint="Use “Name: text” lines so action items can be assigned. Remove confidential details first."
         example={EXAMPLE}
         generateLabel="Summarize meeting"

@@ -1,7 +1,9 @@
 import type { ChatMessage, OutputSection } from "@/lib/store";
-import { generateChatReply, type ChatContext } from "./chat";
+import { generateChatReply } from "./chat";
+import type { ChatContext } from "./chat";
 import { meetingTitle, summarizeMeeting } from "./meeting";
-import { generateResearch, type ResearchResult } from "./research";
+import { generateResearch } from "./research";
+import type { ResearchResult } from "./research";
 
 /**
  * The app talks to AI only through this interface. Today it uses a client-side demo
@@ -9,9 +11,12 @@ import { generateResearch, type ResearchResult } from "./research";
  */
 export interface AiProvider {
   isDemo: boolean;
-  summarizeMeeting: (input: string, ctx: ChatContext) => Promise<{ title: string; sections: OutputSection[] }>;
+  summarizeMeeting: (
+    input: string,
+    ctx: ChatContext,
+  ) => Promise<{ title: string; sections: Array<OutputSection> }>;
   research: (input: string, ctx: ChatContext) => Promise<ResearchResult>;
-  chat: (message: string, history: ChatMessage[], ctx: ChatContext) => Promise<string>;
+  chat: (message: string, history: Array<ChatMessage>, ctx: ChatContext) => Promise<string>;
 }
 
 const wait = (ms: number): Promise<void> =>

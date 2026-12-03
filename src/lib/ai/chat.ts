@@ -7,16 +7,32 @@ export interface ChatContext {
   detail: DetailLevel;
 }
 
-type Intent = "greeting" | "refine" | "writing" | "brainstorm" | "planning" | "problem" | "explain" | "general";
+type Intent =
+  "greeting" | "refine" | "writing" | "brainstorm" | "planning" | "problem" | "explain" | "general";
 
-const INTENTS: [Intent, RegExp][] = [
-  ["greeting", /^(hi|hello|hey|good (morning|afternoon|evening))\b[!. ]*$/i],
-  ["refine", /^(make it|shorter|longer|more (formal|casual|friendly)|less formal|rewrite|try again|another version)\b/i],
-  ["writing", /\b(email|e-mail|write|draft|message|letter|reply|respond|announcement|linkedin|post|memo|cover letter|slack)\b/i],
-  ["brainstorm", /\b(ideas?|brainstorm|suggest\w*|ways to|names for|themes?|creative)\b/i],
-  ["planning", /\b(plan|schedule|roadmap|timeline|prioriti[sz]e|agenda|organi[sz]e|week|checklist|steps to)\b/i],
-  ["problem", /\b(problem|issue|struggl\w*|conflict|fix|deal with|overwhelm\w*|stuck|difficult|behind|late|disagree\w*|handle)\b/i],
-  ["explain", /\b(explain|what is|what are|what's|difference between|how does|define|meaning of)\b/i],
+const INTENTS: Array<[Intent, RegExp]> = [
+  ["greeting", /^(hi|hello|hey|good (morning|afternoon|evening))\b[!. ]*$/iu],
+  [
+    "refine",
+    /^(make it|shorter|longer|more (formal|casual|friendly)|less formal|rewrite|try again|another version)\b/iu,
+  ],
+  [
+    "writing",
+    /\b(email|e-mail|write|draft|message|letter|reply|respond|announcement|linkedin|post|memo|cover letter|slack)\b/iu,
+  ],
+  ["brainstorm", /\b(ideas?|brainstorm|suggest\w*|ways to|names for|themes?|creative)\b/iu],
+  [
+    "planning",
+    /\b(plan|schedule|roadmap|timeline|prioriti[sz]e|agenda|organi[sz]e|week|checklist|steps to)\b/iu,
+  ],
+  [
+    "problem",
+    /\b(problem|issue|struggl\w*|conflict|fix|deal with|overwhelm\w*|stuck|difficult|behind|late|disagree\w*|handle)\b/iu,
+  ],
+  [
+    "explain",
+    /\b(explain|what is|what are|what's|difference between|how does|define|meaning of)\b/iu,
+  ],
 ];
 
 export function detectIntent(message: string): Intent {
@@ -29,29 +45,41 @@ export function detectIntent(message: string): Intent {
 }
 
 const LEADING =
-  /^(please\s+)?(can|could|would) you\s+|^(please\s+)?(help me( to)?|i need( you)? to|i want to|i'd like to|give me|write|draft|create|make|suggest|brainstorm|plan|explain)\s+/i;
+  /^(please\s+)?(can|could|would) you\s+|^(please\s+)?(help me( to)?|i need( you)? to|i want to|i'd like to|give me|write|draft|create|make|suggest|brainstorm|plan|explain)\s+/iu;
 
 export function extractTopic(message: string): string {
-  let text = message.trim().replace(/[?.!]+$/, "");
+  let text = message.trim().replace(/[?.!]+$/u, "");
   for (let i = 0; i < 3; i += 1) {
     text = text.replace(LEADING, "");
   }
-  const about = /\b(?:about|regarding|on|for|around)\s+(.+)$/i.exec(text)?.[1];
+  const about = /\b(?:about|regarding|on|for|around)\s+(.+)$/iu.exec(text)?.[1];
   const topic = about ?? text;
-  return truncate(topic.replace(/^(a|an|the|some)\s+/i, ""), 90);
+  return truncate(topic.replace(/^(a|an|the|some)\s+/iu, ""), 90);
 }
 
 function recipientOf(message: string): string {
-  const match = /\bto (my |the |our )?(manager|boss|team|client|customer|colleague|ceo|hr|stakeholders?|candidate|vendor|supplier)\b/i.exec(message);
+  const match =
+    /\bto (my |the |our )?(manager|boss|team|client|customer|colleague|ceo|hr|stakeholders?|candidate|vendor|supplier)\b/iu.exec(
+      message,
+    );
   const who = match?.[2];
-  return who === undefined ? "there" : who.toLowerCase() === "team" ? "team" : capitalize(who.toLowerCase());
+  return who === undefined
+    ? "there"
+    : who.toLowerCase() === "team"
+      ? "team"
+      : capitalize(who.toLowerCase());
 }
 
 function writingResponse(message: string, ctx: ChatContext): string {
   const topic = extractTopic(message);
   const recipient = recipientOf(message);
-  const formal = !/\b(casual|friendly|informal|slack)\b/i.test(message);
-  const greeting = recipient === "there" ? (formal ? "Hello," : "Hi there,") : `${formal ? "Dear" : "Hi"} ${recipient},`;
+  const formal = !/\b(casual|friendly|informal|slack)\b/iu.test(message);
+  const greeting =
+    recipient === "there"
+      ? formal
+        ? "Hello,"
+        : "Hi there,"
+      : `${formal ? "Dear" : "Hi"} ${recipient},`;
   const name = ctx.displayName.trim().length > 0 ? ctx.displayName.trim() : "[Your name]";
   const signoff = `${formal ? "Kind regards" : "Thanks"},\n${name}${ctx.jobRole.trim().length > 0 ? `\n${ctx.jobRole.trim()}` : ""}`;
   return [
@@ -119,7 +147,11 @@ function planningResponse(message: string, ctx: ChatContext): string {
     "- Book a 15-minute weekly review to adjust the plan.",
   ];
   if (ctx.detail === "detailed") {
-    lines.push("", "### 5. Communicate", `- Share the plan for ${topic} with stakeholders and agree owners for each milestone.`);
+    lines.push(
+      "",
+      "### 5. Communicate",
+      `- Share the plan for ${topic} with stakeholders and agree owners for each milestone.`,
+    );
   }
   return lines.join("\n");
 }
@@ -163,27 +195,51 @@ function explainResponse(message: string): string {
   ].join("\n");
 }
 
-function refineResponse(message: string, history: ChatMessage[]): string {
-  const last = [...history].reverse().find((m) => m.role === "assistant");
+function refineResponse(message: string, history: Array<ChatMessage>): string {
+  const last = history.toReversed().find((m) => m.role === "assistant");
   if (last === undefined) {
     return "There's no previous response to adjust yet. Ask me something first, for example “Draft an email to my manager about a deadline extension”.";
   }
   const lower = message.toLowerCase();
   const body = last.content.split("\n");
   if (lower.includes("short")) {
-    const condensed = body.filter((l) => l.trim().length > 0 && !l.startsWith("**Tips") && !l.startsWith("**Next")).slice(0, 8);
+    const condensed = body
+      .filter((l) => l.trim().length > 0 && !l.startsWith("**Tips") && !l.startsWith("**Next"))
+      .slice(0, 8);
     return ["Here's a shorter version:", "", ...condensed].join("\n");
   }
   if (lower.includes("casual") || lower.includes("friendly") || lower.includes("less formal")) {
-    return ["Here's a more casual version:", "", ...body.map((l) => l.replace(/^Dear /, "Hi ").replace("Kind regards", "Thanks").replace("I'm reaching out regarding", "Quick note about"))].join("\n");
+    return [
+      "Here's a more casual version:",
+      "",
+      ...body.map((l) =>
+        l
+          .replace(/^Dear /u, "Hi ")
+          .replace("Kind regards", "Thanks")
+          .replace("I'm reaching out regarding", "Quick note about"),
+      ),
+    ].join("\n");
   }
   if (lower.includes("formal")) {
-    return ["Here's a more formal version:", "", ...body.map((l) => l.replace(/^Hi /, "Dear ").replace(/^Thanks,$/, "Kind regards,").replace("Quick note about", "I am writing regarding"))].join("\n");
+    return [
+      "Here's a more formal version:",
+      "",
+      ...body.map((l) =>
+        l
+          .replace(/^Hi /u, "Dear ")
+          .replace(/^Thanks,$/u, "Kind regards,")
+          .replace("Quick note about", "I am writing regarding"),
+      ),
+    ].join("\n");
   }
   return ["Here's another version:", "", ...body.slice(1)].join("\n");
 }
 
-export function generateChatReply(message: string, history: ChatMessage[], ctx: ChatContext): string {
+export function generateChatReply(
+  message: string,
+  history: Array<ChatMessage>,
+  ctx: ChatContext,
+): string {
   const intent = detectIntent(message);
   const name = ctx.displayName.trim();
   switch (intent) {
@@ -201,22 +257,24 @@ export function generateChatReply(message: string, history: ChatMessage[], ctx: 
       return problemResponse(message);
     case "explain":
       return explainResponse(message);
-    case "general": {
-      const topic = extractTopic(message);
-      return [
-        `Here's how I'd approach **${topic}**:`,
-        "",
-        "- **Goal:** what outcome do you need, and by when?",
-        "- **Constraints:** budget, people, tools or approvals involved",
-        "- **Options:** list 2–3 approaches and their trade-offs",
-        "- **Decision:** pick one and define the first concrete step",
-        "",
-        "I can turn this into an email draft, a plan, or a list of ideas — just ask, e.g. “make a plan for this”.",
-      ].join("\n");
-    }
+    case "general":
+      break;
+  }
+  {
+    const topic = extractTopic(message);
+    return [
+      `Here's how I'd approach **${topic}**:`,
+      "",
+      "- **Goal:** what outcome do you need, and by when?",
+      "- **Constraints:** budget, people, tools or approvals involved",
+      "- **Options:** list 2–3 approaches and their trade-offs",
+      "- **Decision:** pick one and define the first concrete step",
+      "",
+      "I can turn this into an email draft, a plan, or a list of ideas — just ask, e.g. “make a plan for this”.",
+    ].join("\n");
   }
 }
 
 export function conversationTitle(message: string): string {
-  return capitalize(truncate(message.trim().replace(/\s+/g, " "), 48));
+  return capitalize(truncate(message.trim().replaceAll(/\s+/gu, " "), 48));
 }

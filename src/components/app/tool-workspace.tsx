@@ -1,9 +1,11 @@
 import { Loader2, Sparkles, Trash2 } from "lucide-react";
-import { useState, type ReactElement, type ReactNode } from "react";
+import { useState } from "react";
+import type { ReactElement, ReactNode } from "react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
-import { newId, useSavedOutputs, useUpsertOutput, type OutputSection, type SavedOutput } from "@/lib/store";
+import { newId, useSavedOutputs, useUpsertOutput } from "@/lib/store";
+import type { OutputSection, SavedOutput } from "@/lib/store";
 import { Disclaimer } from "./disclaimer";
 import { EditableOutput } from "./editable-output";
 import { EmptyState } from "./page-header";
@@ -12,7 +14,7 @@ import { SavedList } from "./saved-list";
 export interface GeneratedResult {
   title: string;
   notice: string | null;
-  sections: OutputSection[];
+  sections: Array<OutputSection>;
 }
 
 interface ToolWorkspaceProps {
@@ -36,7 +38,11 @@ interface Current extends GeneratedResult {
   createdAt: number;
 }
 
-/** Shared input → generate → edit/copy/save layout for the Meeting and Research tools. */
+/** Shared input → generate → edit/copy/save layout for the Meeting and Research tools.
+ *
+ * @param props - Tool configuration.
+ * @returns The workspace layout.
+ */
 export function ToolWorkspace(props: ToolWorkspaceProps): ReactElement {
   const saved = useSavedOutputs(props.kind);
   const upsert = useUpsertOutput();
@@ -115,11 +121,20 @@ export function ToolWorkspace(props: ToolWorkspaceProps): ReactElement {
               }
             }}
           />
-          <p className={`mt-2 text-xs ${error !== null ? "font-medium text-destructive" : "text-muted-foreground"}`} role={error !== null ? "alert" : undefined}>
+          <p
+            className={`mt-2 text-xs ${error === null ? "text-muted-foreground" : "font-medium text-destructive"}`}
+            role={error === null ? undefined : "alert"}
+          >
             {error ?? props.hint}
           </p>
           <div className="mt-4 flex flex-wrap gap-2">
-            <Button onClick={() => { void run(); }} disabled={loading} className="bg-gradient-brand">
+            <Button
+              onClick={() => {
+                void run();
+              }}
+              disabled={loading}
+              className="bg-gradient-brand"
+            >
               {loading ? <Loader2 className="animate-spin" /> : <Sparkles />}
               {loading ? props.loadingLabel : props.generateLabel}
             </Button>
@@ -141,7 +156,14 @@ export function ToolWorkspace(props: ToolWorkspaceProps): ReactElement {
           emptyIcon={props.icon}
           emptyText="Results you save will appear here and stay in this browser."
           onOpen={(item) => {
-            setCurrent({ id: item.id, title: item.title, notice: item.notice, sections: item.sections, input: item.input, createdAt: item.createdAt });
+            setCurrent({
+              id: item.id,
+              title: item.title,
+              notice: item.notice,
+              sections: item.sections,
+              input: item.input,
+              createdAt: item.createdAt,
+            });
             setInput(item.input);
             setIsSaved(true);
           }}
@@ -155,7 +177,10 @@ export function ToolWorkspace(props: ToolWorkspaceProps): ReactElement {
       <div className="space-y-4">
         <Disclaimer />
         {loading ? (
-          <div className="flex flex-col items-center justify-center gap-3 rounded-2xl border bg-card py-20 shadow-card" aria-live="polite">
+          <div
+            className="flex flex-col items-center justify-center gap-3 rounded-2xl border bg-card py-20 shadow-card"
+            aria-live="polite"
+          >
             <Loader2 className="size-8 animate-spin text-primary" />
             <p className="text-sm text-muted-foreground">{props.loadingLabel}</p>
           </div>
@@ -164,7 +189,10 @@ export function ToolWorkspace(props: ToolWorkspaceProps): ReactElement {
         ) : (
           <>
             {current.notice !== null && (
-              <div role="status" className="rounded-xl border border-destructive/30 bg-destructive/5 px-4 py-3 text-sm text-destructive">
+              <div
+                role="status"
+                className="rounded-xl border border-destructive/30 bg-destructive/5 px-4 py-3 text-sm text-destructive"
+              >
                 <strong>URL content not retrieved.</strong> {current.notice}
               </div>
             )}

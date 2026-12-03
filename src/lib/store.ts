@@ -118,12 +118,12 @@ const settingsSchema = z.object({
 export type Settings = z.infer<typeof settingsSchema>;
 export type DetailLevel = Settings["detail"];
 
-export const outputsStore = createPersistentStore<SavedOutput[]>(
+export const outputsStore = createPersistentStore<Array<SavedOutput>>(
   "wpa.outputs.v1",
   z.array(savedOutputSchema),
   [],
 );
-export const conversationsStore = createPersistentStore<Conversation[]>(
+export const conversationsStore = createPersistentStore<Array<Conversation>>(
   "wpa.conversations.v1",
   z.array(conversationSchema),
   [],
@@ -134,7 +134,7 @@ export const settingsStore = createPersistentStore<Settings>("wpa.settings.v1", 
   detail: "detailed",
 });
 
-export function useSavedOutputs(kind: SavedOutput["kind"]): SavedOutput[] {
+export function useSavedOutputs(kind: SavedOutput["kind"]): Array<SavedOutput> {
   const all = outputsStore.useValue();
   return all.filter((item) => item.kind === kind);
 }

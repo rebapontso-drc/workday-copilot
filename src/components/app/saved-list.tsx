@@ -2,12 +2,13 @@ import { formatDistanceToNow } from "date-fns";
 import { Trash2 } from "lucide-react";
 import type { ReactElement, ReactNode } from "react";
 import { Button } from "@/components/ui/button";
-import { deleteOutput, type SavedOutput } from "@/lib/store";
+import { deleteOutput } from "@/lib/store";
+import type { SavedOutput } from "@/lib/store";
 import { toast } from "sonner";
 import { EmptyState } from "./page-header";
 
 interface SavedListProps {
-  items: SavedOutput[];
+  items: Array<SavedOutput>;
   activeId: string | null;
   onOpen: (item: SavedOutput) => void;
   onDeleted: (id: string) => void;
@@ -15,7 +16,14 @@ interface SavedListProps {
   emptyText: string;
 }
 
-export function SavedList({ items, activeId, onOpen, onDeleted, emptyIcon, emptyText }: SavedListProps): ReactElement {
+export function SavedList({
+  items,
+  activeId,
+  onOpen,
+  onDeleted,
+  emptyIcon,
+  emptyText,
+}: SavedListProps): ReactElement {
   return (
     <div className="rounded-2xl border bg-card p-4 shadow-card">
       <h2 className="mb-3 text-sm font-semibold">Saved ({items.length})</h2>
@@ -28,7 +36,13 @@ export function SavedList({ items, activeId, onOpen, onDeleted, emptyIcon, empty
               key={item.id}
               className={`group grid grid-cols-[minmax(0,1fr)_auto] items-center gap-2 rounded-lg px-2 py-1.5 ${item.id === activeId ? "bg-primary/10" : "hover:bg-muted"}`}
             >
-              <button type="button" className="min-w-0 text-left" onClick={() => { onOpen(item); }}>
+              <button
+                type="button"
+                className="min-w-0 text-left"
+                onClick={() => {
+                  onOpen(item);
+                }}
+              >
                 <p className="truncate text-sm font-medium">{item.title}</p>
                 <p className="text-xs text-muted-foreground">
                   {formatDistanceToNow(item.updatedAt, { addSuffix: true })}

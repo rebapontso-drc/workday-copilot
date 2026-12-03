@@ -85,10 +85,16 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "AI Workplace Productivity Assistant" },
-      { name: "description", content: "Summarise meetings, research topics and get workplace help from one assistant." },
+      {
+        name: "description",
+        content: "Summarise meetings, research topics and get workplace help from one assistant.",
+      },
       { name: "author", content: "Lovable" },
       { property: "og:title", content: "AI Workplace Productivity Assistant" },
-      { property: "og:description", content: "Summarise meetings, research topics and get workplace help from one assistant." },
+      {
+        property: "og:description",
+        content: "Summarise meetings, research topics and get workplace help from one assistant.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:site", content: "@Lovable" },
@@ -139,7 +145,9 @@ function RootComponent() {
           <div className="flex min-w-0 flex-1 flex-col">
             <header className="sticky top-0 z-20 flex h-14 items-center gap-3 border-b bg-card/80 px-4 backdrop-blur">
               <SidebarTrigger />
-              <span className="text-sm font-medium text-muted-foreground">AI Workplace Productivity Assistant</span>
+              <span className="text-sm font-medium text-muted-foreground">
+                AI Workplace Productivity Assistant
+              </span>
             </header>
             <main className="flex-1 px-4 py-6 sm:px-6 lg:px-10 lg:py-8">
               <Outlet />
